@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>My Leave Requests</h2>
+<table class="table">
+<thead><tr><th>From</th><th>To</th><th>Reason</th><th>Aadhar Number</th><th>Roll No</th><th>Mobile Number</th><th>Year</th><th>Parent Mobile No</th><th>Status</th><th>Applied On</th></tr></thead>
+<tbody>
+{% for l in leaves %}
+<tr>
+<td>{{ l.start_date }}</td>
+<td>{{ l.end_date }}</td>
+<td>{{ l.reason|linebreaksbr }}</td>
+<td>{{ l.aadhar_number|default:"Not provided" }}</td>
+<td>{{ l.roll_no|default:"Not provided" }}</td>
+<td>{{ l.mobile_number|default:"Not provided" }}</td>
+<td>{{ l.year|default:"Not provided" }}</td>
+<td>{{ l.parent_mobile_no|default:"Not provided" }}</td>
+<td>{{ l.status }}</td>
+<td>{{ l.applied_on }}</td>
+</tr>
+{% empty %}
+<tr><td colspan="10">No leave applications found.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}
